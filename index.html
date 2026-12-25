@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zip Ghost · Мой VPN</title>
+<link rel="stylesheet" href="style.css">
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="window.initApp?.()"></script></head>
+<body>
+<header><span></span>Мой VPN<small>Демо</small></header>
+<main class="welcome">
+<img src="welcome.webp" alt="Зип — фиолетовый призрак">
+<h1>72 часа бесплатно</h1>
+<p>Без карты и автосписаний</p>
+<div class="stats"><b>5 ГБ<small>трафика</small></b><b>1<small>устройство</small></b><b>0 ₽<small>за пробу</small></b></div>
+<button class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Настроить на <span id="os">iPhone</span></button>
+<button>У меня другое устройство</button>
+<button>Сразу к тарифам</button>
+<p>Проба начнётся при выдаче профиля.<br>Закончится через 72 часа или после 5 ГБ.</p>
+</main>
+<dialog><h2></h2><p>Это прототип главного экрана. Проба не началась, списаний нет.</p><form method="dialog"><button class="primary">Понятно</button></form></dialog>
+<script>
+const ua=navigator.userAgent
+document.querySelector('#os').textContent=/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/Macintosh/i.test(ua)&&navigator.maxTouchPoints<2?'Mac':/iPad/i.test(ua)?'iPad':'iPhone'
+const modal=document.querySelector('dialog')
+document.querySelectorAll('main button').forEach((b,i)=>b.onclick=()=>{
+modal.querySelector('h2').textContent=['Настройка VPN','Выбор устройства','Тарифы'][i]
+modal.showModal()
+})
+function initApp(){
+const tg=window.Telegram?.WebApp
+if(!tg||tg.platform==='unknown'&&!tg.initData)return
+document.body.classList.add('tg')
+tg.ready();tg.expand()
+if(tg.isVersionAtLeast('6.1'))tg.setHeaderColor('#120e20')
+}
+initApp()
+</script></body></html>
+
